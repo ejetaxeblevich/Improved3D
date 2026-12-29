@@ -1,94 +1,94 @@
 -- ============================================================
 -- ============================================================
--- 
--- 
+--
+--
 --                ПРОСТРАНСТВЕННЫЙ LUA-МОДУЛЬ,
--- 
+--
 --               написанный специально для игры
 --             Ex Machina / Hard Truck Apocalypse
 --
---                     Improved3D v1.6
--- 
--- 
+--                    Improved3D v1.6.1
+--
+--
 -- ====================== Автор E Jet =========================
 -- ============================================================
--- 
+--
 --     Note: Please translate this text, if it nessesary.
--- 
--- 
+--
+--
 -- ======================= ЧТО ЭТО ============================
--- 
--- 
+--
+--
 --      Универсальный lua-модуль, который может использоваться
 -- для расширения возможностей на "манипулирование пространством"
 -- в игре.
 --      Вы сможете более гибко расчитывать координаты и вращение,
--- удобно РАЗМЕЩАТЬ и ВРАЩАТЬ объекты, пользоваться некоторыми 
--- техническими возможностями через скрипты любой модификации 
--- внутри игры, что не могла сделать сама игра из доступных 
+-- удобно РАЗМЕЩАТЬ и ВРАЩАТЬ объекты, пользоваться некоторыми
+-- техническими возможностями через скрипты любой модификации
+-- внутри игры, что не могла сделать сама игра из доступных
 -- публичных методов.
 --      Я не нашел нужного функционала непосредственно в игре,
 -- поэтому пришлось придумать (костылить) что-то свое.
--- 
+--
 --      Почему это "модуль", а не любой другой файл с lua-скриптами?
 -- Хотя он таким и является...
---      Потому что этот файл - таблица функций I3D (далее класс), 
--- который имеет свои собственные методы и функции, что очень 
+--      Потому что этот файл - таблица функций I3D (далее класс),
+-- который имеет свои собственные методы и функции, что очень
 -- похоже на серьезную тему. Наверное. Типа. Я хз...
 --
 ------------------------- Дисклеймер -----------------------
 --
 --      АВТОР ЭТОГО ТВОРЕНИЯ ДУМАЕТ, ЧТО ЗНАЕТ, КАК ПРАВИЛЬНО
--- НАЗЫВАТЬ И ИСПОЛЬЗОВАТЬ ВЕЩИ В ПРОГРАММИРОВАНИИ, ПОЭТОМУ 
--- ПРОСЬБА ДЛЯ ПРОГРАММИСТОВ ЗДОРОВОГО ЧЕЛОВЕКА - ПОНЯТЬ И 
--- ПРОСТИТЬ, ЕСЛИ ЗДЕСЬ ЧТО-ТО(ВСЕ) НЕ ТАК. 
+-- НАЗЫВАТЬ И ИСПОЛЬЗОВАТЬ ВЕЩИ В ПРОГРАММИРОВАНИИ, ПОЭТОМУ
+-- ПРОСЬБА ДЛЯ ПРОГРАММИСТОВ ЗДОРОВОГО ЧЕЛОВЕКА - ПОНЯТЬ И
+-- ПРОСТИТЬ, ЕСЛИ ЗДЕСЬ ЧТО-ТО(ВСЕ) НЕ ТАК.
 --      АВТОР ПОНИМАЕТ И ПРИНИМАЕТ, ЧТО ВЕСЬ КОД НИЖЕ И ЭТОТ
 -- ТЕКСТ НАПИСАН ПЛОХО, НЕПОНЯТНО И ГРОМОЗДКО, ЧТО ДАЖЕ В ЭТОМ
--- ЗАНЯТИИ НЕТ НИ МАЛЕЙШЕГО СМЫСЛА - КАК И СМЫСЛА В ЭТОМ КАПСОМ 
+-- ЗАНЯТИИ НЕТ НИ МАЛЕЙШЕГО СМЫСЛА - КАК И СМЫСЛА В ЭТОМ КАПСОМ
 -- НАПИСАННОМ ДИСКЛЕЙМЕРЕ.
 --
---      LUA-МОДУЛЬ РАСПРОСТРАНЯЕТСЯ СВОБОДНО "КАК ЕСТЬ" И 
--- ИСПОЛЬЗУЕТСЯ ИГРОЙ EX MACHINA / HARD TRUCK APOCALYPSE И МОЖЕТ 
--- БЫТЬ ИЗМЕНЕН ЛЮБЫМ ДРУГИМ ПОЛЬЗОВАТЕЛЕМ (МОДДЕРОМ) ВНУТРИ СВОИХ 
+--      LUA-МОДУЛЬ РАСПРОСТРАНЯЕТСЯ СВОБОДНО "КАК ЕСТЬ" И
+-- ИСПОЛЬЗУЕТСЯ ИГРОЙ EX MACHINA / HARD TRUCK APOCALYPSE И МОЖЕТ
+-- БЫТЬ ИЗМЕНЕН ЛЮБЫМ ДРУГИМ ПОЛЬЗОВАТЕЛЕМ (МОДДЕРОМ) ВНУТРИ СВОИХ
 -- МОДИФИКАЦИЙ И ПРОЧИХ РЕСУРСАХ.
---      АВТОР НЕ НЕСЕТ ОТВЕТСТВЕННОСТИ ЗА КАКИЕ-ЛИБО ПОСЛЕДСТВИЯ, 
+--      АВТОР НЕ НЕСЕТ ОТВЕТСТВЕННОСТИ ЗА КАКИЕ-ЛИБО ПОСЛЕДСТВИЯ,
 -- ПОВЛЕКШИХ ЗА СОБОЙ УЩЕРБ ВО ВРЕМЯ ИСПОЛЬЗОВАНИЯ ЭТОГО, А
 -- ТАКЖЕ ЛЮБОЙ ДРУГОЙ, В Т.Ч. ИЗМЕНЕННОЙ ВЕРСИИ LUA-МОДУЛЯ ИЛИ
 -- ЧАСТЕЙ КОДА, ПОЗАИМСТВОВАННЫХ (ПЕРЕПИСАННЫХ) ИЗ ЭТОГО ФАЙЛА.
--- 
+--
 ---------------------------------------------------------------
 --
 -- ================= КАК ЭТО ИСПОЛЬЗОВАТЬ =====================
--- 
--- 
---      Для полноценного lua-модуля этой поделке еще далеко, 
+--
+--
+--      Для полноценного lua-модуля этой поделке еще далеко,
 -- поэтому ее не нужно устанавливать как lua-библиотеку в системе.
--- 
---      В игру этот lua-модуль загружается двумя способами: через 
--- [require()] или [dofile()]. Это внутренние lua-команды игры. 
--- Наш знакомый [EXECUTE_SCRIPT] не подойдет, так как он не возвращает 
+--
+--      В игру этот lua-модуль загружается двумя способами: через
+-- [require()] или [dofile()]. Это внутренние lua-команды игры.
+-- Наш знакомый [EXECUTE_SCRIPT] не подойдет, так как он не возвращает
 -- объект модуля.
---      Чем отличается [require()] от [dofile()]? 
+--      Чем отличается [require()] от [dofile()]?
 --      - [require()] загружает файл в игру при первом выполнении
--- и держит в памяти игры до перезапуска. Эта команда используется 
--- для подгрузки модулей здорового человека, которые устанавливаются 
+-- и держит в памяти игры до перезапуска. Эта команда используется
+-- для подгрузки модулей здорового человека, которые устанавливаются
 -- в систему (но необязательно);
---      - [dofile()] загружает в память игры файл столько раз, 
+--      - [dofile()] загружает в память игры файл столько раз,
 -- сколько был вызван. Очищается весь внутренний кеш lua-модуля и
 -- принимаются настройки по умолчанию. Рекомендуется для отладки и
 -- прочего дебага.
 --      Рекомендую прописывать команду в конец файла server.lua
--- игры, поскольку могут использоваться в модуле команды, которые 
+-- игры, поскольку могут использоваться в модуле команды, которые
 -- грузятся в игру чуть раньше сервера ("могут"? автор альцгеймер!).
 --
---      В качестве аргумента функции указывается локальный путь до 
+--      В качестве аргумента функции указывается локальный путь до
 -- файла модуля.
---      Возвращаемая таблица помещается в глобальную переменную, 
--- которая будет использована как объект, на который будут 
--- применяться методы (функции) этого модуля через двоеточие. 
+--      Возвращаемая таблица помещается в глобальную переменную,
+-- которая будет использована как объект, на который будут
+-- применяться методы (функции) этого модуля через двоеточие.
 --
 -- Чтобы было понятнее, вспомним как мы обращаемся к машине игрока:
--- 
+--
 -- lua
 -- [[
 --      local Plv = GetPlayerVehicle()
@@ -104,7 +104,7 @@
 --      local Gde = CVector(1,2,3)
 --      local Gde.y = g_ObjCont:GetHeight(Gde.x, Gde.z)  --> метод на объект
 -- ]]
--- 
+--
 --      После загрузки модуля в игру уже можно начинать пользоваться его
 -- командами.
 --
@@ -134,12 +134,12 @@
 -- =================== ФУНКЦИИ И МЕТОДЫ =======================
 --
 --
---      Здесь собраны все публичнные функции этого модуля. У 
+--      Здесь собраны все публичнные функции этого модуля. У
 -- каждой функции имеется детальное описание, что она делает и
--- что в ней указывать. 
+-- что в ней указывать.
 --
---      Для настройки работы [IsCameraLookAt] можно и нужно 
--- редактировать функцию [IsCameraLookAt_Callback] раздела 
+--      Для настройки работы [IsCameraLookAt] можно и нужно
+-- редактировать функцию [IsCameraLookAt_Callback] раздела
 -- USER EDITABLE FUNCTIONS ниже. Стоит также ознакомиться с
 -- триггером "IsCameraLookAt_VectorDrawer".
 --
@@ -245,19 +245,19 @@
 -- ======================= ПОДРОБНЕЕ ==========================
 --
 --
---      Эту и другую информацию вы сможете найти на github  
--- проекта или найти примеры работы модуля в моде ExplorerMod 
+--      Эту и другую информацию вы сможете найти на github
+-- проекта или найти примеры работы модуля в моде ExplorerMod
 -- от того же автора.
 --      Ссылка на github: https://github.com/ejetaxeblevich/Improved3D
 --
 ---------------------------------------------------------------
 --
 -- =================== КОММЕНТАРИИ АВТОРА =====================
--- 
+--
 -- E Jet: Спасибо нашим поварам за то, что вкусно варят нам!
--- 
+--
 -- E Jet: Благодарность crtvxxx за помощь с math.!
---      В импортированной функции из ExplorerMod на спавн по 
+--      В импортированной функции из ExplorerMod на спавн по
 -- окружности я впервые столкнулся с проблемой МАТЕМАТИКИ! Пусть
 -- функция и была переписана полностью, но уважение вечно! Этот
 -- парень выручил целую фичу!
@@ -278,7 +278,7 @@
 
 local I3D = {}
 I3D.__index = I3D
-I3D.version = "v1.6"
+I3D.version = "v1.6.1"
 
 local str_find = string.find
 local str_gsub = string.gsub
@@ -334,7 +334,7 @@ function I3D:IsCameraLookAt_Callback(pos, entity)
 
 	--эффект для демонстрации точки, куда смотрит камера
 	CreateNewSgNodeObject("ET_PS_LENS_D1", "IsCameraLookAtEffect", -1, -1, pos, Quaternion(0,0,0,1), 2)
-	
+
 	--пытаемся взаимодействовать с сущностью, захваченой лучом
 	local class = "nothing"
 	if entity then
@@ -359,7 +359,7 @@ end
 
 
 local function get_config(stringParamName)
-	local value
+	local value, _
 	local f = io_open("data\\config.cfg", "r")
 	if f then
 		local data = f:read("*all")
@@ -469,7 +469,7 @@ end
 
 function I3D:p()
     local pos, rot = self:GetCameraPos()
-    
+
     local posStr = str_format("%.3f %.3f %.3f", pos.x, pos.y, pos.z)
     local rotStr = str_format("%.3f %.3f %.3f %.3f", rot.x, rot.y, rot.z, rot.w)
 
@@ -510,8 +510,8 @@ function I3D:UpdateScreenInfo()
     self.WINDOW_W = window_w
     self.WINDOW_H = window_h
     local info = {
-        fov    = fov_deg, 
-        width  = window_w, 
+        fov    = fov_deg,
+        width  = window_w,
         height = window_h
     }
     return info
@@ -575,7 +575,7 @@ function I3D:IsCameraLookAt(floatDrawVectorQuant, floatDrawVectorQuantMultiplier
 	self.LookAtDistanceCoeff = floatDrawVectorQuantMultiplier or 1.000
 	self.LookAtDistanceMin = floatDrawVectorMinDistance or 0
 	self.LookAtDistanceMax = floatDrawVectorMaxDistance or self:GetMapSize()
-	
+
 	--сброс эффекта для демонстрации точки, куда смотрит камера
 	local LookAtEffect = getObj("IsCameraLookAtEffect")
 	if LookAtEffect then LookAtEffect:Remove() end
@@ -613,7 +613,7 @@ function I3D:IsCameraLookAt_VectorDrawer_f()
 			break
 		end
 	until obstacle or entity or (skoka * self.LookAtDistance >= self.LookAtDistanceMax)
-	
+
 	return pos, entity
 end
 
@@ -734,9 +734,9 @@ function I3D:MoveObject(obj, stringPathName, floatMoveTime, stringMoverName)
     if not obj then
         return nil
     end
-    local moverId = CreateNewObject { 
-        prototypeName = "cinematicMover", 
-        objName = stringMoverName or "" 
+    local moverId = CreateNewObject {
+        prototypeName = "cinematicMover",
+        objName = stringMoverName or ""
     }
     GetEntityByID(moverId):SetObjAndPath(obj:GetId(), stringPathName or "", floatMoveTime or 1)
     return moverId
@@ -970,8 +970,8 @@ function I3D:RotateAroundPoint(v1, v2, rot)
 
 	--третья точка по окружности
     return CVector(
-		v1.x + rotatedDiff.x, 
-		v1.y + rotatedDiff.y, 
+		v1.x + rotatedDiff.x,
+		v1.y + rotatedDiff.y,
 		v1.z + rotatedDiff.z
 	)
 end
@@ -993,14 +993,14 @@ function I3D:AdjustDistanceBetweenVectors(v1_old, v2_old, target_dist)
     local diff = CVector(v2_old.x-v1_old.x, v2_old.y-v1_old.y, v2_old.z-v1_old.z)
     --local current_dist = m_sqrt(diff.x^2 + diff.y^2 + diff.z^2)
     local current_dist = diff:length()
-    
+
     if current_dist == target_dist then
         return v2_old
     end
-    
+
     --нормализация вектора смещения (чтобы он стал единичным)
     local scale = target_dist / current_dist
-    
+
     --второй вектор на расстоянии от первого
     return CVector(
         v1_old.x + diff.x * scale,
@@ -1039,8 +1039,8 @@ end
 function I3D:GetCVectorDifference(origin, linkedPosition)
     --смещение векторов
     return CVector(
-        linkedPosition.x - origin.x, 
-        linkedPosition.y - origin.y, 
+        linkedPosition.x - origin.x,
+        linkedPosition.y - origin.y,
         linkedPosition.z - origin.z
     )
 end
@@ -1179,8 +1179,8 @@ function I3D:IsInCameraView(pos, region)
     local z = self:CVectorDot(forward, to_entity)
 
     --если объект за камерой
-    if z <= 0 then 
-        return false 
+    if z <= 0 then
+        return false
     end
 
     if not region then
@@ -1220,10 +1220,10 @@ function I3D:IsInCameraViewSquared(pos, floatScopeCoeff)
 
 	local aspect = window_w / window_h
 
-	local region = { 
-		left   = -floatScopeCoeff / aspect, 
-		right  =  floatScopeCoeff / aspect, 
-		top    =  floatScopeCoeff, 
+	local region = {
+		left   = -floatScopeCoeff / aspect,
+		right  =  floatScopeCoeff / aspect,
+		top    =  floatScopeCoeff,
 		bottom = -floatScopeCoeff
 	}
 
@@ -1245,9 +1245,9 @@ function I3D:IsObjectInCameraView(objEntity, floatScopeCoeff, boolSquareScope)
 		return self:IsInCameraViewSquared(entity_pos, floatScopeCoeff)
 	else
 		local region = {
-			left   = scope and scope.left   or floatScopeCoeff, 
-			right  = scope and scope.right  or floatScopeCoeff, 
-			top    = scope and scope.top    or floatScopeCoeff, 
+			left   = scope and scope.left   or floatScopeCoeff,
+			right  = scope and scope.right  or floatScopeCoeff,
+			top    = scope and scope.top    or floatScopeCoeff,
 			bottom = scope and scope.bottom or floatScopeCoeff
 		}
 		return self:IsInCameraView(entity_pos, region)
