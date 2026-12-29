@@ -9,7 +9,7 @@
 **Lua 5.0**
 
 <a href="https://github.com/ejetaxeblevich/Improved3D/releases"><img src="https://img.shields.io/badge/Статус-Вышел-yellow?style=for-the-badge" alt="Improved3DStatus"/></a> 
-<a href="https://github.com/ejetaxeblevich/Improved3D/releases/tag/260731b"><img src="https://img.shields.io/badge/Последняя%20версия-1.6-blue?style=for-the-badge" alt="Improved3DVersion"/></a> 
+<a href="https://github.com/ejetaxeblevich/Improved3D/releases/tag/261229a"><img src="https://img.shields.io/badge/Последняя%20версия-1.6.1-blue?style=for-the-badge" alt="Improved3DVersion"/></a> 
 <a href="https://tooomm.github.io/github-release-stats"><img src="https://img.shields.io/github/downloads/ejetaxeblevich/Improved3D/total?label=%D0%92%D1%81%D0%B5%D0%B3%D0%BE%20%D1%81%D0%BA%D0%B0%D1%87%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B9&amp;color=purple&amp;style=for-the-badge" alt="Improved3DDownloads"/></a> 
 
 <img src="exm_improved3d_demo.gif" alt="exm_improved3d_demo_gif" />
